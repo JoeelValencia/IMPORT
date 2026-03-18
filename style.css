@@ -1,0 +1,269 @@
+/* ============================================================
+   IMPORTIA Design System - Midudev Inspired Upgrade
+   ============================================================ */
+
+:root {
+    --color-primary: #00F068;
+    --color-primary-deep: #00A849;
+    --color-bg: #000000;
+    --color-card: #080D0A;
+    --color-text: #FAFAFA;
+    --color-text-muted: #888888;
+    --color-accent: #925DEE;
+
+    --glass-bg: rgba(10, 18, 14, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: 16px;
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --radius-full: 9999px;
+
+    --transition-base: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-slow: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* Noise Texture Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/* ---- PREMIUM COMPONENTS ---- */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, var(--color-primary), var(--color-primary-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.glow-hover {
+    transition: var(--transition-base);
+}
+
+.glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 240, 104, 0.15);
+    border-color: rgba(0, 240, 104, 0.3);
+    transform: translateY(-4px);
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shine {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 200%;
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+.animate-marquee {
+    display: flex;
+    animation: marquee 40s linear infinite;
+}
+
+/* ---- REFINED UI ELEMENTS ---- */
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 40px rgba(0, 240, 104, 0.3);
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shine 3s infinite;
+}
+
+/* Category Toggle Nav */
+.category-nav {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--glass-border);
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.category-pill {
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition-base);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.category-pill:hover {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.category-pill.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+/* Spotlight Tracker Utility */
+.spotlight-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(0, 240, 104, 0.08),
+            transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Section Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition-slow);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1a1a1a;
+    border: 3px solid var(--color-bg);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2a2a2a;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .category-nav {
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        padding: 0 1rem;
+    }
+
+    .category-pill {
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
